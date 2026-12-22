@@ -1,0 +1,237 @@
+[22.12.2026 21:03] Eshiik: <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leshiik.com</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a2a2a 0%, #0d3b3b 40%, #0a4a4a 70%, #063a3a 100%);
+    color: #d8f3f0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Летающее фото на фоне */
+  .flying-photo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.35;
+    box-shadow: 0 0 40px rgba(0, 255, 220, 0.5);
+    border: 3px solid rgba(0, 255, 220, 0.4);
+    pointer-events: none;
+    z-index: 0;
+    animation: fly 18s linear infinite;
+    display: none;
+  }
+
+  @keyframes fly {
+    0%   { transform: translate(10vw, 10vh) rotate(0deg); }
+    20%  { transform: translate(70vw, 20vh) rotate(72deg); }
+    40%  { transform: translate(15vw, 70vh) rotate(144deg); }
+    60%  { transform: translate(80vw, 75vh) rotate(216deg); }
+    80%  { transform: translate(50vw, 10vh) rotate(288deg); }
+    100% { transform: translate(10vw, 10vh) rotate(360deg); }
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(0, 255, 220, 0.6);
+    text-align: center;
+    z-index: 1;
+    position: relative;
+    letter-spacing: 1px;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1;
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .btn {
+    background: rgba(0, 255, 220, 0.12);
+    border: 2px solid #00ffd0;
+    color: #d8f3f0;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(0, 255, 220, 0.25);
+    backdrop-filter: blur(4px);
+  }
+
+  .btn:hover {
+    background: rgba(0, 255, 220, 0.3);
+    box-shadow: 0 0 25px rgba(0, 255, 220, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .panel {
+    display: none;
+    z-index: 1;
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: rgba(0, 40, 40, 0.75);
+    border: 2px solid #00ffd0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 0 30px rgba(0, 255, 220, 0.3);
+    backdrop-filter: blur(6px);
+  }
+
+  .panel.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .panel h2 {
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+    color: #00ffd0;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(0, 255, 220, 0.6);
+  }
+
+  .panel p {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .panel .time {
+    color: #5fffe8;
+    font-weight: bold;
+    font-size: 1.2rem;
+  }
+
+  .back-btn {
+    margin-top: 18px;
+    width: 100%;
+    background: rgba(0, 255, 220, 0.2);
+  }
+
+  .back-btn:hover {
+    background: rgba(0, 255, 220, 0.4);
+  }
+
+  .upload-box {
+    z-index: 1;
+    position: relative;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+  }
+
+  .upload-label {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px dashed #00ffd0;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #d8f3f0;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .upload-label:hover {
+    background: rgba(0, 255, 220, 0.15);
+  }
+
+  #photoInput { display: none; }
+</style>
+</head>
+<body>
+
+<img id="bgPhoto" class="flying-photo" alt="Фото">
+
+<h1>Leshiik.com</h1>
+
+<div class="menu" id="menu">
+  <button class="btn" onclick="showPanel('game')">🎮 Время игры</button>
+  <button class="btn" onclick="showPanel('walk')">🚶 Время когда гуляю</button>
+</div>
+[22.12.2026 21:03] Eshiik: <!-- Панель: Время игры -->
+<div class="panel" id="game">
+  <h2>🎮 Время игры</h2>
+  <p><strong>Будни:</strong><br><span class="time">21:20 — 23:49</span></p>
+  <p><strong>Выходные:</strong><br><span class="time">22:10 — 01:40</span></p>
+  <button class="btn back-btn" onclick="goBack()">⬅ Назад</button>
+</div>
+
+<!-- Панель: Время прогулок -->
+<div class="panel" id="walk">
+  <h2>🚶 Время когда гуляю</h2>
+  <p><strong>Суббота / Воскресенье</strong><br><span class="time">Выходные дни</span></p>
+  <button class="btn back-btn" onclick="goBack()">⬅ Назад</button>
+</div>
+
+<!-- Загрузка фото -->
+<div class="upload-box">
+  <label class="upload-label" for="photoInput">📸 Загрузить своё фото на фон</label>
+  <input type="file" id="photoInput" accept="image/*">
+</div>
+
+<script>
+  function showPanel(id) {
+    document.getElementById('menu').style.display = 'none';
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goBack() {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('menu').style.display = 'flex';
+  }
+
+  // Загрузка фото
+  const photoInput = document.getElementById('photoInput');
+  const bgPhoto = document.getElementById('bgPhoto');
+
+  photoInput.addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        bgPhoto.src = ev.target.result;
+        bgPhoto.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+</script>
+
+</body>
+</html>
